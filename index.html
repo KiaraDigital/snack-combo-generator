@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snack Combo Generator - For Picky Eater Homeschoolers</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        }
+        @media print {
+            button, .no-print {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-pink-50 via-purple-50 to-blue-50 p-4 md:p-8">
+    <div class="max-w-4xl mx-auto">
+        <h1 class="text-4xl md:text-5xl font-bold text-center mb-2 text-transparent bg-clip-text bg-gradient-to-r from-pink-600 to-purple-600">
+            🥗 Snack Combo Generator
+        </h1>
+        <p class="text-center text-gray-700 mb-1">For picky eaters, minimalist families, and resourceful parents</p>
+        <p class="text-center text-sm text-gray-600 mb-6">Interactive tool to generate personalized snack ideas</p>
+
+        <!-- Mode Selector -->
+        <div id="mode-selector" class="grid grid-cols-3 gap-3 mb-6">
+            <button class="mode-btn" data-mode="find" class="px-4 py-2 bg-blue-500 text-white rounded-lg font-semibold cursor-pointer">Find a Snack</button>
+            <button class="mode-btn" data-mode="pantry" class="px-4 py-2 bg-white text-gray-700 rounded-lg font-semibold border cursor-pointer hover:bg-gray-50">Pantry Raid</button>
+            <button class="mode-btn" data-mode="leftovers" class="px-4 py-2 bg-white text-gray-700 rounded-lg font-semibold border cursor-pointer hover:bg-gray-50">Use Leftovers</button>
+        </div>
+
+        <!-- MODE 1: FIND A SNACK -->
+        <div id="mode-find" class="bg-white rounded-xl shadow-lg p-6 mb-6">
+            <div class="mb-6 pb-6 border-b">
+                <label class="block text-sm font-bold text-gray-700 mb-3 uppercase tracking-wide">Allergies to Avoid</label>
+                <div id="find-allergies" class="grid grid-cols-2 gap-3"></div>
+            </div>
+
+            <div class="mb-6 pb-6 border-b">
+                <label class="block text-sm font-bold text-gray-700 mb-3 uppercase tracking-wide">Texture Preference</label>
+                <div id="find-texture" class="grid grid-cols-2 gap-3"></div>
+            </div>
+
+            <div class="mb-6 pb-6 border-b">
+                <label class="block text-sm font-bold text-gray-700 mb-3 uppercase tracking-wide">Independence Level</label>
+                <div id="find-independence" class="grid grid-cols-2 gap-3"></div>
+            </div>
+
+            <div class="mb-6 pb-6 border-b">
+                <label class="block text-sm font-bold text-gray-700 mb-3 uppercase tracking-wide">Nutrition Goal</label>
+                <div id="find-nutrition" class="grid grid-cols-2 gap-3"></div>
+            </div>
+
+            <div class="mb-6 pb-6 border-b">
+                <label class="block text-sm font-bold text-gray-700 mb-3 uppercase tracking-wide">Serving Situation</label>
+                <div id="find-serving" class="grid grid-cols-2 gap-3"></div>
+            </div>
+
+            <div class="mb-6">
+                <label class="block text-sm font-bold text-gray-700 mb-3">Time Available</label>
+                <div class="flex gap-4">
+                    <label class="flex items-center gap-2 cursor-pointer">
+                        <input type="radio" name="find-time" value="5" checked class="w-4 h-4">
+                        <span class="text-gray-700">5 minutes or less</span>
+                    </label>
+                    <label class="flex items-center gap-2 cursor-pointer">
+                        <input type="radio" name="find-time" value="15" class="w-4 h-4">
+                        <span class="text-gray-700">15 minutes or less</span>
+                    </label>
+                </div>
+            </div>
+
+            <button id="find-btn" class="w-full bg-gradient-to-r from-pink-600 to-purple-600 hover:from-pink-700 hover:to-purple-700 text-white font-bold py-3 px-4 rounded-lg transition-all">
+                ✨ Find Snack Ideas
+            </button>
+        </div>
+
+        <!-- MODE 2: PANTRY RAID -->
+        <div id="mode-pantry" class="bg-white rounded-xl shadow-lg p-6 mb-6" style="display: none;">
+            <div class="mb-6">
+                <label class="block text-sm font-bold text-gray-700 mb-3">What Do You Have Right Now?</label>
+                <div id="pantry-ingredients" class="grid grid-cols-2 gap-3"></div>
+            </div>
+
+            <div class="mb-6 pb-6 border-b">
+                <label class="block text-sm font-bold text-gray-700 mb-3 uppercase tracking-wide">Texture Preference (Optional)</label>
+                <div id="pantry-texture" class="grid grid-cols-2 gap-3"></div>
+            </div>
+
+            <button id="pantry-btn" class="w-full bg-gradient-to-r from-pink-600 to-purple-600 hover:from-pink-700 hover:to-purple-700 text-white font-bold py-3 px-4 rounded-lg transition-all">
+                🔍 Find Snacks With What I Have
+            </button>
+        </div>
+
+        <!-- MODE 3: USE LEFTOVERS -->
+        <div id="mode-leftovers" class="bg-white rounded-xl shadow-lg p-6 mb-6" style="display: none;">
+            <div class="mb-6">
+                <label class="block text-sm font-bold text-gray-700 mb-3">What Leftovers Do You Have?</label>
+                <div id="leftover-ingredients" class="grid grid-cols-2 gap-3"></div>
+            </div>
+
+            <button id="leftovers-btn" class="w-full bg-gradient-to-r from-pink-600 to-purple-600 hover:from-pink-700 hover:to-purple-700 text-white font-bold py-3 px-4 rounded-lg transition-all">
+                ♻️ Find Leftover Snack Ideas
+            </button>
+        </div>
+
+        <!-- RESULTS -->
+        <div id="results" style="display: none;">
+            <div id="results-header" class="mb-4 text-gray-600 text-sm font-semibold"></div>
+            <div id="combos-container" class="grid gap-4 mb-6"></div>
+            <button id="shuffle-btn" class="w-full bg-blue-100 text-blue-700 hover:bg-blue-200 font-bold py-3 px-4 rounded-lg transition-all">
+                🔄 Get More Ideas
+            </button>
+        </div>
+
+        <!-- EMPTY STATE -->
+        <div id="empty-state" class="bg-white rounded-xl shadow-lg p-12 text-center">
+            <p class="text-2xl mb-3">👆</p>
+            <p class="text-lg text-gray-700 font-semibold mb-2">Ready to find snacks?</p>
+            <p class="text-gray-600">Choose a mode above and select your preferences</p>
+        </div>
+    </div>
+
+    <script>
+        const allergens = ['Peanuts', 'Tree nuts', 'Dairy', 'Gluten', 'Eggs', 'Sesame'];
+        const textures = ['Crunchy', 'Soft', 'Chewy', 'Smooth', 'Mixed'];
+        const independence = ['Kid can make alone', 'Needs adult help'];
+        const nutritionGoals = ['Energy boost', 'Brain focus', 'Growth/protein', 'Calm/sleep'];
+        const servingSituations = ['Portable', 'School-safe', 'No mess', 'Eat with hands'];
+        const allIngredients = ['Cheese', 'Peanut butter', 'Yogurt', 'Deli meat', 'Eggs', 'Hummus', 'Nuts', 'Apple', 'Banana', 'Berries', 'Crackers', 'Bread', 'Granola', 'Olives', 'Avocado', 'Seeds'];
+        const leftoverItems = ['Cooked chicken', 'Cooked turkey', 'Leftover bread', 'Cooked rice', 'Cooked pasta', 'Leftover cheese', 'Hard boiled eggs', 'Leftover veggies', 'Canned beans', 'Leftover fruit'];
+
+        const snackCombos = [
+            // Sweet
+            { name: 'Apple + Peanut Butter', ingredients: ['Apple', 'Peanut butter'], time: 5, category: 'sweet', description: 'Slice apple, dip in peanut butter', instructions: '1. Slice apple into wedges\n2. Dip in peanut butter', benefits: 'Fiber + protein + healthy fats for lasting energy', allergens: ['Peanuts'], texture: ['Mixed'], independence: 'Kid can make alone', nutrition: 'Energy boost', serving: ['Portable', 'Eat with hands'], portion: '1 apple, 2 tbsp PB', equipment: 'Cutting board, knife', budget: '$$', mood: 'Sustained energy', whyKidsLoveIt: 'Crunchy-smooth combo + tastes sweet + fun to dip' },
+            { name: 'Apple + Peanut Butter + Nuts', ingredients: ['Apple', 'Peanut butter', 'Nuts'], time: 5, category: 'sweet', description: 'Apple slices with peanut butter and nuts', instructions: '1. Slice apple\n2. Spread peanut butter on slices\n3. Top with crushed nuts', benefits: 'Complete snack: carbs, protein, and healthy fats', allergens: ['Peanuts', 'Tree nuts'], texture: ['Mixed'], independence: 'Kid can make alone', nutrition: 'Energy boost', serving: ['Portable', 'Eat with hands'], portion: '1 apple, 2 tbsp PB, ¼ cup nuts', equipment: 'Cutting board, knife', budget: '$$$', mood: 'Sustained energy', whyKidsLoveIt: 'Triple texture + tastes sweet + crunchy nuts' },
+            { name: 'Banana + Peanut Butter', ingredients: ['Banana', 'Peanut butter'], time: 5, category: 'sweet', description: 'Banana with peanut butter dip', instructions: '1. Slice banana\n2. Serve with peanut butter for dipping', benefits: 'Quick potassium + protein combo', allergens: ['Peanuts'], texture: ['Smooth'], independence: 'Kid can make alone', nutrition: 'Energy boost', serving: ['Portable', 'Eat with hands'], portion: '1 banana, 2 tbsp PB', equipment: 'Cutting board, knife', budget: '$', mood: 'Quick energy', whyKidsLoveIt: 'Soft + creamy + taste of peanut butter' },
+            { name: 'Banana + Nuts', ingredients: ['Banana', 'Nuts'], time: 5, category: 'sweet', description: 'Banana with handful of nuts', instructions: '1. Peel banana\n2. Eat with nuts on the side or sprinkle on top', benefits: 'Natural sweetness + protein + healthy fats', allergens: ['Tree nuts'], texture: ['Mixed'], independence: 'Kid can make alone', nutrition: 'Energy boost', serving: ['Portable', 'Eat with hands'], portion: '1 banana, ¼ cup nuts', equipment: 'None', budget: '$', mood: 'Sustained energy', whyKidsLoveIt: 'Soft banana + crunchy nuts + natural sweetness' },
+            { name: 'Yogurt Parfait', ingredients: ['Yogurt', 'Granola', 'Berries'], time: 5, category: 'sweet', description: 'Layered yogurt, granola, and berries', instructions: '1. Add yogurt to bowl\n2. Layer granola on top\n3. Add fresh berries', benefits: 'Probiotics + fiber + antioxidants', allergens: ['Dairy', 'Gluten'], texture: ['Mixed'], independence: 'Kid can make alone', nutrition: 'Growth/protein', serving: ['No mess'], portion: '½ cup yogurt, 3 tbsp granola, ½ cup berries', equipment: 'Bowl, spoon', budget: '$$$', mood: 'Calm, satisfied', whyKidsLoveIt: 'Colorful + crunchy + creamy + fruity' },
+            { name: 'Berry Yogurt Bowl', ingredients: ['Yogurt', 'Berries'], time: 5, category: 'sweet', description: 'Yogurt topped with fresh berries', instructions: '1. Pour yogurt into bowl\n2. Top with fresh berries', benefits: 'Probiotics + vitamin C + natural sweetness', allergens: ['Dairy'], texture: ['Smooth'], independence: 'Kid can make alone', nutrition: 'Energy boost', serving: ['No mess'], portion: '½ cup yogurt, ½ cup berries', equipment: 'Bowl, spoon', budget: '$$', mood: 'Calm', whyKidsLoveIt: 'Creamy + fruity + looks nice' },
+            { name: 'Berries + Granola', ingredients: ['Berries', 'Granola'], time: 5, category: 'sweet', description: 'Fresh berries mixed with granola', instructions: '1. Mix fresh berries with granola\n2. Serve immediately', benefits: 'Antioxidants + fiber + natural sweetness', allergens: ['Gluten'], texture: ['Mixed'], independence: 'Kid can make alone', nutrition: 'Energy boost', serving: ['Portable', 'Eat with hands'], portion: '½ cup berries, 3 tbsp granola', equipment: 'None', budget: '$', mood: 'Happy', whyKidsLoveIt: 'Berries burst in mouth + granola is crunchy' },
+            { name: 'Banana + Seeds', ingredients: ['Banana', 'Seeds'], time: 5, category: 'sweet', description: 'Banana slices with seed sprinkle', instructions: '1. Slice banana\n2. Sprinkle seeds on top\n3. Eat immediately', benefits: 'Potassium + omega-3s + magnesium', allergens: ['Sesame'], texture: ['Mixed'], independence: 'Kid can make alone', nutrition: 'Brain focus', serving: ['Portable', 'Eat with hands'], portion: '1 banana, 2 tbsp seeds', equipment: 'Cutting board, knife', budget: '$$', mood: 'Focused', whyKidsLoveIt: 'Soft banana + crunchy seeds + healthy' },
+            { name: 'Berry + Nut Mix', ingredients: ['Berries', 'Nuts'], time: 5, category: 'sweet', description: 'Mix of berries and nuts', instructions: '1. Combine fresh berries with nuts\n2. Portion into cup or bowl', benefits: 'Antioxidants + protein + healthy fats', allergens: ['Tree nuts'], texture: ['Mixed'], independence: 'Kid can make alone', nutrition: 'Energy boost', serving: ['Portable', 'Eat with hands'], portion: '½ cup berries, ¼ cup nuts', equipment: 'None', budget: '$', mood: 'Happy', whyKidsLoveIt: 'Sweet berries + crunchy nuts + fun to eat' },
+
+            // Savory
+            { name: 'Cheese + Crackers', ingredients: ['Cheese', 'Crackers'], time: 5, category: 'savory', description: 'Cheese slices on crackers', instructions: '1. Place cheese on crackers\n2. Eat immediately', benefits: 'Calcium + protein + carbs', allergens: ['Dairy', 'Gluten'], texture: ['Crunchy'], independence: 'Kid can make alone', nutrition: 'Growth/protein', serving: ['Portable', 'School-safe', 'No mess', 'Eat with hands'], portion: '2 oz cheese, 8 crackers', equipment: 'None', budget: '$$', mood: 'Satisfied', whyKidsLoveIt: 'Crunchy + cheesy + fun to assemble' },
+            { name: 'Cheese + Apple', ingredients: ['Cheese', 'Apple'], time: 5, category: 'savory', description: 'Classic combo: cheese and apple slices', instructions: '1. Slice apple\n2. Pair with cheese slices', benefits: 'Fiber + calcium + protein', allergens: ['Dairy'], texture: ['Mixed'], independence: 'Kid can make alone', nutrition: 'Growth/protein', serving: ['Portable', 'Eat with hands'], portion: '2 oz cheese, 1 apple', equipment: 'Cutting board, knife', budget: '$$', mood: 'Satisfied', whyKidsLoveIt: 'Sweet apple + salty cheese + crunchy texture' },
+            { name: 'Hummus + Crackers', ingredients: ['Hummus', 'Crackers'], time: 5, category: 'savory', description: 'Hummus with crackers for dipping', instructions: '1. Scoop hummus into bowl\n2. Dip crackers', benefits: 'Plant-based protein + fiber', allergens: ['Sesame', 'Gluten'], texture: ['Crunchy'], independence: 'Kid can make alone', nutrition: 'Growth/protein', serving: ['Portable', 'No mess', 'Eat with hands'], portion: '3 tbsp hummus, 10 crackers', equipment: 'Bowl', budget: '$', mood: 'Satisfied', whyKidsLoveIt: 'Dipping is fun + crunchy + tasty' },
+            { name: 'Peanut Butter Crackers', ingredients: ['Peanut butter', 'Crackers'], time: 5, category: 'savory', description: 'Peanut butter on crackers', instructions: '1. Spread peanut butter on crackers\n2. Serve immediately', benefits: 'Protein + fiber + energy', allergens: ['Peanuts', 'Gluten'], texture: ['Crunchy'], independence: 'Kid can make alone', nutrition: 'Energy boost', serving: ['Portable', 'School-safe', 'Eat with hands'], portion: '2 tbsp peanut butter, 8 crackers', equipment: 'Knife, plate', budget: '$', mood: 'Happy', whyKidsLoveIt: 'Crunchy + creamy + tastes good' },
+            { name: 'Mini Open-Faced Sandwich', ingredients: ['Deli meat', 'Bread', 'Cheese'], time: 5, category: 'savory', description: 'Bread + deli meat + cheese', instructions: '1. Toast bread lightly if desired\n2. Add deli meat and cheese\n3. Cut in half', benefits: 'Protein + carbs + calcium', allergens: ['Dairy', 'Gluten'], texture: ['Mixed'], independence: 'Needs adult help', nutrition: 'Growth/protein', serving: ['Portable', 'School-safe'], portion: '1 slice bread, 2 oz deli meat, 1 oz cheese', equipment: 'Knife, plate, toaster optional', budget: '$$', mood: 'Satisfied', whyKidsLoveIt: 'Feels like real sandwich + tastes good' },
+            { name: 'Avocado Toast', ingredients: ['Bread', 'Avocado'], time: 5, category: 'savory', description: 'Toast bread, mash avocado on top', instructions: '1. Toast bread until golden\n2. Mash avocado with fork\n3. Spread on toast', benefits: 'Healthy fats + fiber + carbs', allergens: ['Gluten'], texture: ['Mixed'], independence: 'Needs adult help', nutrition: 'Energy boost', serving: ['No mess'], portion: '1 slice bread, ½ avocado', equipment: 'Toaster, knife, fork, plate', budget: '$', mood: 'Happy', whyKidsLoveIt: 'Warm toast + creamy avocado + smashing is fun' },
+
+            // Protein-heavy
+            { name: 'Trail Mix Style', ingredients: ['Nuts', 'Seeds', 'Berries'], time: 5, category: 'protein-heavy', description: 'Mix nuts, seeds, and berries', instructions: '1. Combine nuts, seeds, and berries\n2. Mix well\n3. Portion into cup', benefits: 'High protein + omega-3s + antioxidants', allergens: ['Tree nuts', 'Sesame'], texture: ['Crunchy'], independence: 'Kid can make alone', nutrition: 'Energy boost', serving: ['Portable', 'School-safe', 'Eat with hands'], portion: '¼ cup nuts, 2 tbsp seeds, ¼ cup berries', equipment: 'Measuring cups', budget: '$$', mood: 'Happy', whyKidsLoveIt: 'Crunchy + fruity + looks fun' },
+            { name: 'Eggs + Bread', ingredients: ['Eggs', 'Bread'], time: 10, category: 'protein-heavy', description: 'Hard-boiled eggs with toast', instructions: '1. Boil eggs until hard\n2. Toast bread\n3. Peel and serve', benefits: 'High protein + complete amino acids', allergens: ['Eggs', 'Gluten'], texture: ['Mixed'], independence: 'Needs adult help', nutrition: 'Growth/protein', serving: ['School-safe', 'No mess'], portion: '1 egg, 1 slice toast', equipment: 'Pot, toaster', budget: '$', mood: 'Very satisfied', whyKidsLoveIt: 'Filling + tastes good + easy to eat' },
+            { name: 'Cheese + Nuts', ingredients: ['Cheese', 'Nuts'], time: 5, category: 'protein-heavy', description: 'Cheese cubes with nuts', instructions: '1. Cut cheese into cubes\n2. Serve with handful of nuts', benefits: 'Double protein source + calcium', allergens: ['Dairy', 'Tree nuts'], texture: ['Crunchy'], independence: 'Kid can make alone', nutrition: 'Growth/protein', serving: ['Portable', 'School-safe', 'Eat with hands'], portion: '2 oz cheese, ¼ cup nuts', equipment: 'Knife, plate', budget: '$$', mood: 'Very satisfied', whyKidsLoveIt: 'Crunchy + cheesy + feels snack-like' },
+            { name: 'Yogurt + Nuts + Seeds', ingredients: ['Yogurt', 'Nuts', 'Seeds'], time: 5, category: 'protein-heavy', description: 'Creamy yogurt loaded with nuts and seeds', instructions: '1. Add yogurt to bowl\n2. Top with chopped nuts\n3. Sprinkle seeds on top', benefits: 'Triple protein source + probiotics', allergens: ['Dairy', 'Tree nuts', 'Sesame'], texture: ['Mixed'], independence: 'Kid can make alone', nutrition: 'Growth/protein', serving: ['No mess'], portion: '½ cup yogurt, 3 tbsp nuts, 2 tbsp seeds', equipment: 'Bowl, spoon', budget: '$$$', mood: 'Very satisfied', whyKidsLoveIt: 'Creamy + crunchy + feels healthy' },
+        ];
+
+        const leftoverSnacks = [
+            { name: 'Chicken + Crackers + Cheese', ingredients: ['Cooked chicken', 'Crackers', 'Cheese'], instructions: 'Shred chicken, layer on crackers with cheese, eat cold or heat briefly', benefits: 'Zero waste + high protein + uses leftovers creatively' },
+            { name: 'Turkey + Bread + Avocado', ingredients: ['Cooked turkey', 'Leftover bread', 'Avocado'], instructions: 'Layer sliced turkey on bread with avocado for mini sandwich', benefits: 'Repurpose turkey + reduce waste + filling snack' },
+            { name: 'Rice Patties + Cheese', ingredients: ['Cooked rice', 'Leftover cheese'], instructions: 'Form rice into patties, top with cheese and toast', benefits: 'Creative use of leftover rice + teaches resourcefulness' },
+            { name: 'Pasta + Cheese + Veggies', ingredients: ['Cooked pasta', 'Leftover cheese', 'Leftover veggies'], instructions: 'Mix cold pasta with cheese cubes and chopped veggies', benefits: 'Zero waste + cold pasta snack + teaches creativity' },
+            { name: 'Beans + Crackers + Cheese', ingredients: ['Canned beans', 'Crackers', 'Cheese'], instructions: 'Mash beans lightly, spread on crackers, top with cheese', benefits: 'Plant-based protein + uses pantry items + reduces waste' },
+            { name: 'Egg + Bread Combo', ingredients: ['Hard boiled eggs', 'Leftover bread'], instructions: 'Slice hard boiled eggs, serve on toast or crackers', benefits: 'Protein-packed + uses leftover eggs + quick snack' },
+            { name: 'Veggie + Hummus Combo', ingredients: ['Leftover veggies', 'Hummus'], instructions: 'Cut leftover vegetables and serve with hummus', benefits: 'Reduces waste + teaches eating veggies + healthy snack' },
+        ];
+
+        function createCheckboxList(items, containerId) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            items.forEach(item => {
+                const id = containerId + '-' + item.replace(/\s+/g, '-');
+                const label = document.createElement('label');
+                label.className = 'flex items-center gap-2 cursor-pointer p-2 rounded hover:bg-gray-50';
+                label.innerHTML = `
+                    <input type="checkbox" id="${id}" value="${item}" class="w-4 h-4 ${containerId}">
+                    <span class="text-sm text-gray-700">${item}</span>
+                `;
+                container.appendChild(label);
+            });
+        }
+
+        function getSelectedItems(className) {
+            return Array.from(document.querySelectorAll(`.${className}:checked`)).map(el => el.value);
+        }
+
+        function filterSnacks(selectedIngredients, selectedAllergens, selectedTexture, selectedIndependence, selectedNutrition, selectedServing, timeLimit) {
+            const timeNum = parseInt(timeLimit);
+            return snackCombos.filter(snack => {
+                const hasAllIngredients = snack.ingredients.every(ing => selectedIngredients.includes(ing));
+                const withinTime = snack.time <= timeNum;
+                const noAllergens = !snack.allergens.some(allergen => selectedAllergens.includes(allergen));
+                const textureMatch = selectedTexture.length === 0 || selectedTexture.some(t => snack.texture.includes(t));
+                const independenceMatch = selectedIndependence.length === 0 || selectedIndependence.includes(snack.independence);
+                const nutritionMatch = selectedNutrition.length === 0 || selectedNutrition.includes(snack.nutrition);
+                const servingMatch = selectedServing.length === 0 || selectedServing.some(s => snack.serving.includes(s));
+                
+                return hasAllIngredients && withinTime && noAllergens && textureMatch && independenceMatch && nutritionMatch && servingMatch;
+            });
+        }
+
+        function filterPantrySnacks(selectedIngredients, selectedTexture) {
+            return snackCombos.filter(snack => {
+                const hasAllIngredients = snack.ingredients.every(ing => selectedIngredients.includes(ing));
+                const textureMatch = selectedTexture.length === 0 || selectedTexture.some(t => snack.texture.includes(t));
+                return hasAllIngredients && textureMatch;
+            });
+        }
+
+        function filterLeftoverSnacks(selectedItems) {
+            return leftoverSnacks.filter(snack => {
+                return snack.ingredients.some(ing => selectedItems.includes(ing));
+            });
+        }
+
+        function getRandomSnacks(snacks, count = 4) {
+            const shuffled = [...snacks].sort(() => Math.random() - 0.5);
+            return shuffled.slice(0, Math.min(count, shuffled.length));
+        }
+
+        function displayCard(combo, mode) {
+            const card = document.createElement('div');
+            card.className = 'bg-white rounded-lg border-2 border-pink-200 p-4 shadow-sm';
+            
+            if (mode === 'leftovers') {
+                card.innerHTML = `
+                    <p class="font-semibold text-gray-900 mb-2">${combo.name}</p>
+                    <p class="text-sm text-gray-600 mb-3">${combo.instructions}</p>
+                    <p class="text-sm text-green-600 font-medium">✨ ${combo.benefits}</p>
+                `;
+            } else {
+                const categoryEmoji = { sweet: '🍓', savory: '🧀', 'protein-heavy': '💪' }[combo.category] || '🥗';
+                const categoryLabel = combo.category.replace('-', ' ');
+                card.innerHTML = `
+                    <div class="flex justify-between items-start mb-2">
+                        <p class="font-semibold text-gray-900">${categoryEmoji} ${combo.name}</p>
+                        <span class="text-xs bg-gray-100 text-gray-700 px-2 py-1 rounded uppercase">${categoryLabel}</span>
+                    </div>
+                    <p class="text-sm text-gray-600 mb-3">${combo.description}</p>
+                    <div class="bg-gray-50 p-3 rounded mb-3 text-xs text-gray-700">
+                        <p class="font-semibold text-gray-900 mb-1">How to make:</p>
+                        ${combo.instructions.split('\n').map(step => `<div>${step}</div>`).join('')}
+                    </div>
+                    <div class="grid grid-cols-2 gap-2 mb-3 text-xs">
+                        <div><p class="font-semibold text-gray-900">Why it's balanced:</p><p class="text-gray-600">${combo.benefits}</p></div>
+                        <div><p class="font-semibold text-gray-900">Kids love it:</p><p class="text-gray-600">${combo.whyKidsLoveIt}</p></div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2 mb-3 text-xs text-gray-600">
+                        <div>Portion: ${combo.portion}</div>
+                        <div>Equipment: ${combo.equipment}</div>
+                    </div>
+                    <div class="flex gap-1 flex-wrap mb-3">
+                        ${combo.ingredients.map(ing => `<span class="text-xs bg-pink-100 text-pink-700 px-2 py-1 rounded">${ing}</span>`).join('')}
+                    </div>
+                    <p class="text-xs text-blue-600 font-semibold">⏱ ${combo.time} min | 💰 Budget: ${combo.budget}</p>
+                `;
+            }
+            
+            return card;
+        }
+
+        function displayCombos(combos, mode) {
+            const container = document.getElementById('combos-container');
+            const results = document.getElementById('results');
+            const header = document.getElementById('results-header');
+            const emptyState = document.getElementById('empty-state');
+
+            container.innerHTML = '';
+            combos.forEach((combo) => {
+                container.appendChild(displayCard(combo, mode));
+            });
+
+            if (mode === 'leftovers') {
+                header.textContent = `Found ${combos.length} creative ways to use your leftovers`;
+            } else {
+                header.textContent = `Found ${combos.length} snack ideas`;
+            }
+
+            results.style.display = 'block';
+            emptyState.style.display = 'none';
+            window.lastSnacks = combos;
+            window.lastMode = mode;
+        }
+
+        // Mode switching
+        document.querySelectorAll('.mode-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const mode = this.dataset.mode;
+                document.querySelectorAll('.mode-btn').forEach(b => {
+                    b.className = 'px-4 py-2 bg-white text-gray-700 rounded-lg font-semibold border cursor-pointer hover:bg-gray-50';
+                });
+                this.className = 'px-4 py-2 bg-blue-500 text-white rounded-lg font-semibold cursor-pointer';
+                
+                document.getElementById('mode-find').style.display = mode === 'find' ? 'block' : 'none';
+                document.getElementById('mode-pantry').style.display = mode === 'pantry' ? 'block' : 'none';
+                document.getElementById('mode-leftovers').style.display = mode === 'leftovers' ? 'block' : 'none';
+                document.getElementById('results').style.display = 'none';
+                document.getElementById('empty-state').style.display = 'block';
+            });
+        });
+
+        // Generate buttons
+        document.getElementById('find-btn').addEventListener('click', () => {
+            const time = document.querySelector('input[name="find-time"]:checked').value;
+            const allergies = getSelectedItems('find-allergies');
+            const texture = getSelectedItems('find-texture');
+            const independence = getSelectedItems('find-independence');
+            const nutrition = getSelectedItems('find-nutrition');
+            const serving = getSelectedItems('find-serving');
+            const ingredients = getSelectedItems('find-ingredients');
+
+            if (ingredients.length === 0) {
+                alert('Please select at least one ingredient');
+                return;
+            }
+
+            const matching = filterSnacks(ingredients, allergies, texture, independence, nutrition, serving, time);
+            if (matching.length === 0) {
+                alert('No snacks match your criteria. Try different selections!');
+                return;
+            }
+
+            const toShow = getRandomSnacks(matching, 4);
+            displayCombos(toShow, 'find');
+        });
+
+        document.getElementById('pantry-btn').addEventListener('click', () => {
+            const ingredients = getSelectedItems('pantry-ingredients');
+            const texture = getSelectedItems('pantry-texture');
+
+            if (ingredients.length === 0) {
+                alert('Select at least one ingredient you have');
+                return;
+            }
+
+            const matching = filterPantrySnacks(ingredients, texture);
+            if (matching.length === 0) {
+                alert('No snacks match your items. Try adding more ingredients!');
+                return;
+            }
+
+            const toShow = getRandomSnacks(matching, 4);
+            displayCombos(toShow, 'pantry');
+        });
+
+        document.getElementById('leftovers-btn').addEventListener('click', () => {
+            const leftovers = getSelectedItems('leftover-ingredients');
+
+            if (leftovers.length === 0) {
+                alert('Select at least one leftover item');
+                return;
+            }
+
+            const matching = filterLeftoverSnacks(leftovers);
+            if (matching.length === 0) {
+                alert('No snack ideas for those leftovers. Try different items!');
+                return;
+            }
+
+            displayCombos(matching, 'leftovers');
+        });
+
+        document.getElementById('shuffle-btn').addEventListener('click', () => {
+            if (window.lastSnacks && window.lastSnacks.length > 0) {
+                const toShow = getRandomSnacks(window.lastSnacks, 4);
+                displayCombos(toShow, window.lastMode);
+            }
+        });
+
+        // Initialize
+        createCheckboxList(allergens, 'find-allergies');
+        createCheckboxList(textures, 'find-texture');
+        createCheckboxList(independence, 'find-independence');
+        createCheckboxList(nutritionGoals, 'find-nutrition');
+        createCheckboxList(servingSituations, 'find-serving');
+        createCheckboxList(allIngredients, 'find-ingredients');
+        createCheckboxList(allIngredients, 'pantry-ingredients');
+        createCheckboxList(textures, 'pantry-texture');
+        createCheckboxList(leftoverItems, 'leftover-ingredients');
+    </script>
+</body>
+</html>
